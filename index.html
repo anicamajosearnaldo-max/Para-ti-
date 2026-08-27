@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tengo algo que decirte...</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Georgia, "Times New Roman", serif;
+    background: linear-gradient(135deg, #f7f4ef, #e8e3dc);
+    color: #252525;
+}
+
+.card {
+    position: relative;
+    z-index: 2;
+    width: 90%;
+    max-width: 620px;
+    padding: 50px 40px;
+    text-align: center;
+    background: rgba(255,255,255,0.75);
+    border: 1px solid rgba(0,0,0,0.12);
+    border-radius: 25px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+    backdrop-filter: blur(8px);
+}
+
+h1 {
+    font-size: 42px;
+    font-weight: normal;
+    margin-bottom: 30px;
+}
+
+p {
+    font-size: 21px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+button {
+    padding: 14px 30px;
+    border: 1px solid #333;
+    border-radius: 30px;
+    background: white;
+    color: #222;
+    font-size: 17px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.message {
+    display: none;
+    animation: aparecer 1s ease;
+}
+
+.message.show {
+    display: block;
+}
+
+.intro.hide {
+    display: none;
+}
+
+.signature {
+    margin-top: 30px;
+    font-style: italic;
+    font-size: 18px;
+}
+
+.heart {
+    position: fixed;
+    bottom: -40px;
+    color: #555;
+    font-size: 25px;
+    opacity: 0.45;
+    animation: flotar linear forwards;
+    pointer-events: none;
+}
+
+@keyframes flotar {
+    from {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.45;
+    }
+
+    to {
+        transform: translateY(-115vh) rotate(20deg);
+        opacity: 0;
+    }
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="intro" id="intro">
+        <h1>Tengo algo que decirte...</h1>
+
+        <button onclick="abrirMensaje()">
+            Abrir ♡
+        </button>
+    </div>
+
+
+    <div class="message" id="message">
+
+        <p>
+            Eres una chica muy bonita, pero no solo por fuera.
+        </p>
+
+        <p>
+            También eres una persona maravillosa,
+            y me gusta mucho la forma en que eres.
+        </p>
+
+        <p>
+            Y de verdad creo que puedes lograr
+            todo lo que te propongas.
+        </p>
+
+        <p>
+            No importa qué tan difícil sea,
+            confío en que vas a conseguirlo.
+        </p>
+
+        <p>
+            <strong>Nunca dejes de creer en ti.</strong>
+        </p>
+
+        <div class="signature">
+            — De alguien que te aprecia mucho
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+function abrirMensaje() {
+
+    document.getElementById("intro").classList.add("hide");
+
+    document.getElementById("message").classList.add("show");
+
+    for (let i = 0; i < 18; i++) {
+        setTimeout(crearCorazon, i * 120);
+    }
+}
+
+
+function crearCorazon() {
+
+    const corazon = document.createElement("div");
+
+    corazon.className = "heart";
+
+    corazon.textContent = "♡";
+
+    corazon.style.left =
+        Math.random() * 100 + "vw";
+
+    corazon.style.fontSize =
+        (18 + Math.random() * 22) + "px";
+
+    corazon.style.animationDuration =
+        (5 + Math.random() * 5) + "s";
+
+    document.body.appendChild(corazon);
+
+    setTimeout(() => {
+        corazon.remove();
+    }, 10000);
+}
+
+
+setInterval(crearCorazon, 1000);
+
+</script>
+
+</body>
+</html>
